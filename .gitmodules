@@ -1,0 +1,3 @@
+[submodule "ros2_can_packages"]
+	path = ros2_can_packages
+	url = https://github.com/sabakan495/ros2_can_controller.git
