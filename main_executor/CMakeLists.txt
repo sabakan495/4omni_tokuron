@@ -30,4 +30,8 @@ install(DIRECTORY config launch
   DESTINATION share/${PROJECT_NAME}
 )
 
+install(DIRECTORY config launch scripts
+  DESTINATION share/${PROJECT_NAME}
+)
+
 ament_package()
