@@ -1,0 +1,49 @@
+omni_controller_node:
+  ros__parameters:
+    wheel_radius: 0.05        # ホイール半径 r [m]
+    robot_radius: 0.25        # 機体中心〜車輪接地点距離 L [m]
+    gear_ratio: 1.0           # 減速比 (モータ回転数 / ホイール回転数)
+    pole_pairs: 7             # モータ極対数 (例: 14極なら 7)
+    max_wheel_rad_s: 20.0     # ホイール最大角速度 [rad/s]
+    cmd_timeout_s: 0.5        # /cmd_vel 途絶時の停止時間 [s]
+    control_rate_hz: 50.0     # CAN送信周期 [Hz]
+    add_eff_flag: true        # VESC用 29-bit拡張IDフラグ
+    cmd_vel_topic: "/cmd_vel"
+    can_tx_topic: "/can_tx"
+    vesc_ids: [1, 2, 3, 4]             # [FL, RL, RR, FR]
+    wheel_signs: [1.0, 1.0, 1.0, 1.0]  # 回転方向反転用 (+1.0 or -1.0)
+
+# socketcan_interface 側でパラメータを使う場合はノード名を合わせて追記
+# socketcan_interface:
+#   ros__parameters:
+#     ...
+
+joy_node:
+  ros__parameters:
+    device_id: 0
+    deadzone: 0.1
+    autorepeat_rate: 20.0
+
+teleop_twist_joy_node:
+  ros__parameters:
+    require_enable_button: true
+    enable_button: 4          # 例: L1 (実コントローラに合わせて変更)
+    enable_turbo_button: 5    # 例: R1 (不要なら -1)
+
+    # 左スティック: 前後(x)・左右(y)、右スティック: 旋回(yaw)
+    axis_linear:
+      x: 1
+      y: 0
+    scale_linear:
+      x: 0.5
+      y: 0.5
+    scale_linear_turbo:
+      x: 1.0
+      y: 1.0
+
+    axis_angular:
+      yaw: 3
+    scale_angular:
+      yaw: 1.0
+    scale_angular_turbo:
+      yaw: 2.0
